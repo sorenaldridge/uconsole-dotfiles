@@ -1,0 +1,90 @@
+# Essential System Tools
+neovim
+tmux
+htop
+btop
+neofetch
+stow
+fzf
+
+# Sway and Wayland essentials
+sway
+swaylock
+swayidle
+waybar
+foot
+rofi
+mako-notifier
+wl-clipboard
+grim
+slurp
+wf-recorder
+brightnessctl
+playerctl
+pavucontrol
+
+# Fonts
+fonts-font-awesome
+fonts-noto
+fonts-noto-color-emoji
+fonts-hack
+fonts-liberation
+
+# RTL-SDR Dependencies
+librtlsdr-dev
+libusb-1.0-0-dev
+libfftw3-dev
+libvolk2-dev
+libsoapysdr-dev
+rtl-sdr
+gr-osmosdr
+
+# Additional SDR/Radio tools (if available)
+gqrx-sdr
+multimon-ng
+sox
+libsndfile1-dev
+
+# Development tools
+gcc
+g++
+make
+cmake
+ninja-build
+pkg-config
+git
+python3
+python3-pip
+python3-dev
+
+# Network tools
+nmap
+tcpdump
+wireshark
+net-tools
+
+# File management
+ranger
+thunar
+fzf
+tree
+exa
+
+# System utilities
+acpi
+lm-sensors
+alsa-utils
+pulseaudio
+bluez
+bluez-tools
+
+# Terminal enhancements
+zsh
+fish
+ncdu
+duf
+
+# Archive tools
+unzip
+zip
+p7zip-full

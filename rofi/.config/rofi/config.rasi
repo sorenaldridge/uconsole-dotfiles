@@ -1,0 +1,125 @@
+/* Rofi configuration - Gruvbox Dark theme */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    font: "Hack 11";
+    
+    /* Key bindings */
+    kb-row-up: "Up,Control+k";
+    kb-row-down: "Down,Control+j";
+    kb-accept-entry: "Return,KP_Enter";
+    kb-remove-to-eol: "";
+    kb-mode-next: "Control+Tab";
+    kb-mode-previous: "Control+ISO_Left_Tab";
+    kb-remove-char-back: "BackSpace";
+}
+
+/* Gruvbox Dark Colors */
+* {
+    bg: #282828;
+    bg1: #3c3836;
+    bg2: #504945;
+    fg: #ebdbb2;
+    fg2: #d5c4a1;
+    red: #cc241d;
+    green: #98971a;
+    yellow: #d79921;
+    blue: #458588;
+    purple: #b16286;
+    aqua: #689d6a;
+    gray: #928374;
+    
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    transparency: "real";
+    background-color: @bg;
+    border: 2px;
+    border-color: @blue;
+    border-radius: 8px;
+    width: 600px;
+    padding: 10px;
+}
+
+mainbox {
+    border: 0;
+    padding: 0;
+}
+
+message {
+    border: 2px 0 0;
+    border-color: @bg2;
+    padding: 10px;
+}
+
+textbox {
+    text-color: @fg;
+}
+
+inputbar {
+    children: [prompt, entry];
+    spacing: 10px;
+    padding: 10px;
+    background-color: @bg1;
+    border-radius: 4px;
+}
+
+prompt {
+    background-color: @blue;
+    padding: 8px 12px;
+    text-color: @bg;
+    border-radius: 4px;
+    font: "Hack Bold 11";
+}
+
+entry {
+    placeholder: "Search...";
+    placeholder-color: @gray;
+    padding: 8px;
+}
+
+listview {
+    border: 0;
+    padding: 10px 0 0;
+    scrollbar: false;
+    lines: 8;
+    columns: 1;
+}
+
+element {
+    border: 0;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @blue;
+    text-color: @bg;
+}
+
+element-icon {
+    size: 24px;
+    margin: 0 10px 0 0;
+}
+
+element-text {
+    text-color: inherit;
+}

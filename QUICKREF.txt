@@ -1,0 +1,118 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║              uConsole SDR Setup - Quick Reference Card               ║
+║                        Gruvbox Dark Theme                            ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SWAY KEY BINDINGS (Using Alt as modifier for uConsole)             │
+├─────────────────────────────────────────────────────────────────────┤
+│ Alt + Return            Open terminal                               │
+│ Alt + d                 Launch app menu (rofi)                      │
+│ Alt + Shift + q         Close window                                │
+│ Alt + [1-9]             Switch workspace                            │
+│ Alt + h/j/k/l           Focus window (vim-style)                    │
+│ Alt + f                 Fullscreen toggle                           │
+│ Alt + Shift + Space     Float toggle                                │
+│ Alt + r                 Resize mode                                 │
+│ Alt + p                 Screenshot (select area)                    │
+│ Alt + Escape            Lock screen                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SDR QUICK LAUNCH                                                    │
+├─────────────────────────────────────────────────────────────────────┤
+│ Alt + s                 Launch SDR++                                │
+│ Alt + a                 ADS-B monitor (aircraft)                    │
+│ Alt + Shift + a         AIS monitor (ships)                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TERMINAL COMMANDS                                                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ sdr                     Launch SDR++                                │
+│ adsb                    Monitor aircraft (1090 MHz)                 │
+│ ais                     Monitor ships (162 MHz)                     │
+│ weather                 Weather satellite receiver                  │
+│ rtl-calibrate          Calibrate PPM offset                        │
+│ rtl-test               Test RTL-SDR dongle                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ COMMON FREQUENCIES                                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│ 1090 MHz                ADS-B (Aircraft tracking)                   │
+│ 137.1 MHz               NOAA 15 Weather Satellite                   │
+│ 137.62 MHz              NOAA 18 Weather Satellite                   │
+│ 137.9125 MHz            NOAA 19 Weather Satellite                   │
+│ 161.975 MHz             AIS Channel A (Ship tracking)               │
+│ 162.025 MHz             AIS Channel B (Ship tracking)               │
+│ 162.400 MHz             NOAA Weather Radio                          │
+│ 88-108 MHz              FM Radio                                    │
+│ 118-137 MHz             Air Band (Pilot communications)             │
+│ 145.8 MHz               ISS (International Space Station)           │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TMUX (Prefix: Ctrl+a)                                               │
+├─────────────────────────────────────────────────────────────────────┤
+│ Prefix + |              Split vertical                              │
+│ Prefix + -              Split horizontal                            │
+│ Prefix + h/j/k/l        Navigate panes                              │
+│ Prefix + H/J/K/L        Resize panes                                │
+│ Prefix + c              New window                                  │
+│ Prefix + n              Next window                                 │
+│ Prefix + p              Previous window                             │
+│ Prefix + [              Scroll mode (q to exit)                     │
+│ Prefix + I              Install plugins                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ NEOVIM (Leader: Space)                                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ Leader + e              Toggle file tree                            │
+│ Leader + ff             Find files                                  │
+│ Leader + fg             Live grep (search in files)                 │
+│ Leader + fb             Find buffers                                │
+│ Leader + w              Save file                                   │
+│ Leader + q              Quit                                        │
+│ gd                      Go to definition                            │
+│ K                       Hover documentation                         │
+│ Leader + rn             Rename symbol                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                     │
+├─────────────────────────────────────────────────────────────────────┤
+│ RTL-SDR not detected:                                               │
+│   rtl_test              (test dongle)                               │
+│   lsusb                 (check USB devices)                         │
+│                                                                     │
+│ Reload Sway config:     Super + Shift + c                           │
+│ Reload Waybar:          killall waybar && waybar &                  │
+│ View logs:              journalctl -xe                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ USEFUL PATHS                                                        │
+├─────────────────────────────────────────────────────────────────────┤
+│ Sway config:            ~/.config/sway/config                       │
+│ Waybar config:          ~/.config/waybar/config                     │
+│ Neovim config:          ~/.config/nvim/init.lua                     │
+│ Bash config:            ~/.bashrc                                   │
+│ Custom scripts:         ~/.local/bin/                               │
+│ SDR cheat sheet:        ~/Documents/sdr/sdr-cheatsheet.md           │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TIPS                                                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ • Run rtl-calibrate to find your dongle's PPM offset               │
+│ • Use gain 40-50 for most SDR applications                         │
+│ • Check satellite pass times at n2yo.com                           │
+│ • For better reception, use an external antenna                    │
+│ • Battery optimization: swayidle auto-dims after 3 minutes         │
+└─────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════╗
+║  Theme: Gruvbox Dark • WM: Sway • Terminal: Foot • Editor: Neovim  ║
+╚══════════════════════════════════════════════════════════════════════╝

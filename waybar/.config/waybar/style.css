@@ -1,0 +1,160 @@
+/* Gruvbox Dark Waybar Theme */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Hack", "Font Awesome 6 Free";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #282828;
+    color: #ebdbb2;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #ebdbb2;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button:hover {
+    background-color: rgba(80, 73, 69, 0.5);
+    border-bottom: 3px solid #ebdbb2;
+}
+
+#workspaces button.focused {
+    background-color: #3c3836;
+    border-bottom: 3px solid #458588;
+}
+
+#workspaces button.urgent {
+    background-color: #cc241d;
+    color: #ebdbb2;
+}
+
+/* Mode */
+#mode {
+    background-color: #d79921;
+    color: #282828;
+    padding: 0 10px;
+    margin: 0 5px;
+    font-weight: bold;
+}
+
+/* Window title */
+#window {
+    margin: 0 10px;
+    color: #d5c4a1;
+}
+
+/* Modules */
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 10px;
+    margin: 0 2px;
+    background-color: #3c3836;
+}
+
+/* Clock */
+#clock {
+    background-color: #458588;
+    color: #ebdbb2;
+    font-weight: bold;
+}
+
+/* Battery */
+#battery {
+    background-color: #98971a;
+    color: #282828;
+}
+
+#battery.charging {
+    background-color: #b8bb26;
+    color: #282828;
+}
+
+#battery.warning:not(.charging) {
+    background-color: #d79921;
+    color: #282828;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #cc241d;
+    color: #ebdbb2;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #fb4934;
+    }
+}
+
+/* CPU */
+#cpu {
+    background-color: #689d6a;
+    color: #282828;
+}
+
+/* Memory */
+#memory {
+    background-color: #d65d0e;
+    color: #282828;
+}
+
+/* Temperature */
+#temperature {
+    background-color: #b16286;
+    color: #ebdbb2;
+}
+
+#temperature.critical {
+    background-color: #cc241d;
+    color: #ebdbb2;
+}
+
+/* Network */
+#network {
+    background-color: #458588;
+    color: #ebdbb2;
+}
+
+#network.disconnected {
+    background-color: #cc241d;
+    color: #ebdbb2;
+}
+
+/* Pulseaudio */
+#pulseaudio {
+    background-color: #d79921;
+    color: #282828;
+}
+
+#pulseaudio.muted {
+    background-color: #504945;
+    color: #928374;
+}
+
+/* Tray */
+#tray {
+    background-color: #3c3836;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #cc241d;
+}
