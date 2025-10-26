@@ -38,26 +38,11 @@ PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 alias ls='ls --color=auto'
 alias ll='ls -lah'
 alias la='ls -A'
-alias l='ls -CF'
 alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
 
-# Safety nets
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
-
-# Navigation
-alias ..='cd ..'
-alias ...='cd ../..'
-alias ....='cd ../../..'
-alias ~='cd ~'
-
-# Modern replacements (if installed)
+# Better modern tools
 if command -v bat &> /dev/null; then
     alias cat='bat --style=plain'
-    alias ccat='/bin/cat'
 fi
 
 if command -v exa &> /dev/null; then
@@ -70,10 +55,18 @@ if command -v rg &> /dev/null; then
     alias grep='rg'
 fi
 
+# Safety nets
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# Navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ~='cd ~'
+
 # System
 alias update='sudo apt update && sudo apt upgrade'
-alias ports='netstat -tulanp'
-alias myip='curl ifconfig.me'
 
 # Git shortcuts
 alias gs='git status'
@@ -156,26 +149,6 @@ rtl-ppm() {
     kal -s GSM900
 }
 
-# ====== FZF Configuration ======
-if command -v fzf &> /dev/null; then
-    # Gruvbox colors for fzf
-    export FZF_DEFAULT_OPTS='
-        --color=bg+:#3c3836,bg:#282828,spinner:#fb4934,hl:#928374
-        --color=fg:#ebdbb2,header:#928374,info:#8ec07c,pointer:#fb4934
-        --color=marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#fb4934
-    '
-    
-    # Use fd if available
-    if command -v fd &> /dev/null; then
-        export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
-        export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-    fi
-    
-    # Enable fzf key bindings
-    [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
-    [ -f /usr/share/doc/fzf/examples/completion.bash ] && source /usr/share/doc/fzf/examples/completion.bash
-fi
-
 # ====== Starship Prompt ======
 if command -v starship &> /dev/null; then
     eval "$(starship init bash)"
@@ -204,10 +177,9 @@ fi
 # Show helpful SDR commands on login
 if [ -t 0 ]; then
     echo ""
-    echo "🛰️  SDR Quick Commands:"
-    echo "  sdr         - Launch SDR++"
-    echo "  adsb        - Monitor aircraft (ADS-B)"
-    echo "  ais         - Monitor ships (AIS)"
-    echo "  weather     - Receive weather satellite"
+    echo "🛰️  uConsole SDR Ready"
+    echo "  sdr  - SDR++"
+    echo "  adsb - Aircraft"
+    echo "  ais  - Ships"
     echo ""
 fi

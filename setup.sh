@@ -58,7 +58,50 @@ sudo apt install -y \
     stow \
     autoconf \
     automake \
-    libtool
+    libtool \
+    software-properties-common
+
+# Step 2.5: Add SDR repositories for pre-built packages
+log_step "[2.5/8] Adding SDR repositories..."
+
+# Add osmocom PPA (has rtl-sdr, dump1090, etc)
+if ! grep -q "osmocom" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; then
+    log_info "Adding osmocom PPA for RTL-SDR packages..."
+    sudo add-apt-repository -y ppa:osmocom/rtl-sdr 2>/dev/null || log_warn "Could not add osmocom PPA"
+fi
+
+# Add myriadrf PPA (has SoapySDR, etc)
+if ! grep -q "myriadrf" /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; then
+    log_info "Adding myriadrf PPA for SDR packages..."
+    sudo add-apt-repository -y ppa:myriadrf/drivers 2>/dev/null || log_warn "Could not add myriadrf PPA"
+fi
+
+# Update after adding repos
+log_info "Updating package lists..."
+sudo apt update
+
+# Step 2.6: Install Iosevka Nerd Font
+log_step "[2.6/8] Installing Iosevka Nerd Font..."
+FONT_DIR="$HOME/.local/share/fonts"
+mkdir -p "$FONT_DIR"
+
+if [ ! -f "$FONT_DIR/IosevkaNerdFont-Regular.ttf" ]; then
+    log_info "Downloading Iosevka Nerd Font..."
+    FONT_VERSION="v3.1.1"
+    FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/${FONT_VERSION}/Iosevka.zip"
+    
+    cd /tmp
+    wget -q "$FONT_URL" -O Iosevka.zip || log_warn "Could not download font"
+    
+    if [ -f "Iosevka.zip" ]; then
+        unzip -q -o Iosevka.zip -d "$FONT_DIR/"
+        rm Iosevka.zip
+        fc-cache -f
+        log_info "Iosevka Nerd Font installed"
+    fi
+else
+    log_info "Iosevka Nerd Font already installed"
+fi
 
 # Step 3: Install packages from list
 log_step "[3/8] Installing packages from packages.txt..."
@@ -84,28 +127,54 @@ else
     log_info "Rust already installed"
 fi
 
-# Step 5: Build and install from source
-log_step "[5/8] Building programs from source..."
-bash "$SCRIPT_DIR/build-from-source.sh"
+# Step 5: Install additional SDR tools from repos
+log_step "[5/8] Installing SDR tools from repositories..."
+log_info "Everything installs from repos - no building from source!"
 
-# Step 6: Install additional tools via cargo/other
+# Try to install additional SDR tools if available
+log_info "Checking for additional SDR packages..."
+
+# Try SDR++ if available (newer Ubuntu/Debian)
+if apt-cache show sdrpp &>/dev/null 2>&1; then
+    log_info "Installing SDR++..."
+    sudo apt install -y sdrpp || log_warn "Could not install sdrpp"
+else
+    log_warn "SDR++ not in repos - you can install manually later"
+fi
+
+# Try rtl_433 if available
+if apt-cache show rtl-433 &>/dev/null 2>&1; then
+    log_info "Installing rtl_433..."
+    sudo apt install -y rtl-433 || log_warn "Could not install rtl_433"
+else
+    log_warn "rtl_433 not in repos - will install via pip"
+    pip3 install --user rtl_433 2>/dev/null || true
+fi
+
+log_info "SDR tools installation complete!"
+log_info "Most tools installed from repos (fast!)"
+
+# Step 6: Install additional tools via cargo
 log_step "[6/8] Installing additional modern tools..."
 if command -v cargo &> /dev/null; then
-    log_info "Installing bat (better cat)..."
-    cargo install bat --locked || true
+    log_info "Installing starship prompt..."
+    cargo install starship --locked 2>/dev/null || true
     
-    log_info "Installing ripgrep (better grep)..."
-    cargo install ripgrep --locked || true
-    
-    log_info "Installing fd-find (better find)..."
-    cargo install fd-find --locked || true
-    
-    log_info "Installing starship (prompt)..."
-    cargo install starship --locked || true
+    # These are small and fast to install
+    log_info "Installing additional Rust tools..."
+    cargo install zellij --locked 2>/dev/null || log_warn "Could not install zellij"
+else
+    log_warn "Rust not installed, skipping cargo tools"
+    log_info "To install Rust: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
 fi
 
 # Step 7: Stow dotfiles
 log_step "[7/8] Creating symlinks for dotfiles..."
+
+# Create SDR helper scripts first
+log_info "Creating SDR helper scripts..."
+bash "$SCRIPT_DIR/create-sdr-scripts.sh"
+
 cd "$SCRIPT_DIR"
 
 # Backup existing configs

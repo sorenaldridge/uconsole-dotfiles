@@ -3,6 +3,15 @@
 # Build tools from source that aren't in apt repos
 # Optimized for uConsole/ARM systems
 
+# NOTE: Many SDR tools ARE available in repos on newer Debian/Ubuntu!
+# Check first: apt search sdrpp gqrx dump1090
+# 
+# For faster install, you might want to:
+# 1. Try: sudo apt install sdrpp gqrx-sdr dump1090-fa
+# 2. Only build from source if packages aren't available
+#
+# This script builds from source for maximum compatibility across distros
+
 set -e
 
 RED='\033[0;31m'

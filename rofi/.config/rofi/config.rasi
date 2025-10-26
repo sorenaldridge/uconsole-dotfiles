@@ -8,7 +8,7 @@ configuration {
     display-run: "Run";
     display-window: "Windows";
     drun-display-format: "{name}";
-    font: "Hack 11";
+    font: "IosevkaNerdFont 11";
     
     /* Key bindings */
     kb-row-up: "Up,Control+k";

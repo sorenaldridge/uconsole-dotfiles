@@ -1,12 +1,12 @@
 ╔══════════════════════════════════════════════════════════════════════╗
 ║              uConsole SDR Setup - Quick Reference Card               ║
-║                        Gruvbox Dark Theme                            ║
+║           Opinionated • Minimal • Fast • Repos Only                  ║
 ╚══════════════════════════════════════════════════════════════════════╝
 
 ┌─────────────────────────────────────────────────────────────────────┐
 │ SWAY KEY BINDINGS (Using Alt as modifier for uConsole)             │
 ├─────────────────────────────────────────────────────────────────────┤
-│ Alt + Return            Open terminal                               │
+│ Alt + Return            Open terminal (Foot)                        │
 │ Alt + d                 Launch app menu (rofi)                      │
 │ Alt + Shift + q         Close window                                │
 │ Alt + [1-9]             Switch workspace                            │
@@ -15,26 +15,41 @@
 │ Alt + Shift + Space     Float toggle                                │
 │ Alt + r                 Resize mode                                 │
 │ Alt + p                 Screenshot (select area)                    │
+│ Alt + Shift + p         Screenshot (fullscreen)                     │
 │ Alt + Escape            Lock screen                                 │
+│ Alt + Shift + c         Reload Sway config                          │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
 │ SDR QUICK LAUNCH                                                    │
 ├─────────────────────────────────────────────────────────────────────┤
-│ Alt + s                 Launch SDR++                                │
+│ Alt + s                 Launch SDR (gqrx/sdrpp)                     │
 │ Alt + a                 ADS-B monitor (aircraft)                    │
 │ Alt + Shift + a         AIS monitor (ships)                         │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
-│ TERMINAL COMMANDS                                                   │
+│ TERMINAL COMMANDS (All from repos - no building!)                  │
 ├─────────────────────────────────────────────────────────────────────┤
-│ sdr                     Launch SDR++                                │
+│ sdr                     Launch SDR (gqrx or sdrpp)                  │
 │ adsb                    Monitor aircraft (1090 MHz)                 │
 │ ais                     Monitor ships (162 MHz)                     │
-│ weather                 Weather satellite receiver                  │
-│ rtl-calibrate          Calibrate PPM offset                        │
-│ rtl-test               Test RTL-SDR dongle                         │
+│ decode433               433MHz decoder (rtl_433)                    │
+│ scan                    Scan frequencies                            │
+│ weather                 Weather satellite info                      │
+│ update                  Update system (apt update && upgrade)       │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODERN CLI TOOLS (Installed from repos)                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ bat                     Better cat (syntax highlighting)            │
+│ rg / ripgrep            Better grep (fast search)                   │
+│ fd                      Better find (fast file search)              │
+│ exa                     Better ls (with icons)                      │
+│ ncdu                    Disk usage analyzer                         │
+│ jq                      JSON processor                              │
+│ fzf                     Fuzzy finder (Ctrl+R for history)           │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -47,6 +62,7 @@
 │ 161.975 MHz             AIS Channel A (Ship tracking)               │
 │ 162.025 MHz             AIS Channel B (Ship tracking)               │
 │ 162.400 MHz             NOAA Weather Radio                          │
+│ 433.92 MHz              ISM Band (weather stations, sensors)        │
 │ 88-108 MHz              FM Radio                                    │
 │ 118-137 MHz             Air Band (Pilot communications)             │
 │ 145.8 MHz               ISS (International Space Station)           │
@@ -55,29 +71,30 @@
 ┌─────────────────────────────────────────────────────────────────────┐
 │ TMUX (Prefix: Ctrl+a)                                               │
 ├─────────────────────────────────────────────────────────────────────┤
-│ Prefix + |              Split vertical                              │
-│ Prefix + -              Split horizontal                            │
-│ Prefix + h/j/k/l        Navigate panes                              │
-│ Prefix + H/J/K/L        Resize panes                                │
-│ Prefix + c              New window                                  │
-│ Prefix + n              Next window                                 │
-│ Prefix + p              Previous window                             │
-│ Prefix + [              Scroll mode (q to exit)                     │
-│ Prefix + I              Install plugins                             │
+│ Ctrl+a + |              Split vertical                              │
+│ Ctrl+a + -              Split horizontal                            │
+│ Ctrl+a + h/j/k/l        Navigate panes (vim-style)                  │
+│ Ctrl+a + H/J/K/L        Resize panes                                │
+│ Ctrl+a + c              New window                                  │
+│ Ctrl+a + n              Next window                                 │
+│ Ctrl+a + p              Previous window                             │
+│ Ctrl+a + [              Scroll mode (q to exit)                     │
+│ Ctrl+a + d              Detach session                              │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
 │ NEOVIM (Leader: Space)                                              │
 ├─────────────────────────────────────────────────────────────────────┤
-│ Leader + e              Toggle file tree                            │
-│ Leader + ff             Find files                                  │
-│ Leader + fg             Live grep (search in files)                 │
-│ Leader + fb             Find buffers                                │
-│ Leader + w              Save file                                   │
-│ Leader + q              Quit                                        │
-│ gd                      Go to definition                            │
-│ K                       Hover documentation                         │
-│ Leader + rn             Rename symbol                               │
+│ Space + ff              Find files (Telescope)                      │
+│ Space + fg              Live grep (search in files)                 │
+│ Space + fb              Find buffers                                │
+│ Space + w               Save file                                   │
+│ Space + q               Quit                                        │
+│ gcc                     Comment/uncomment line                      │
+│ gc (visual)             Comment/uncomment selection                 │
+│ /                       Search in file                              │
+│ :w                      Write (save)                                │
+│ :q                      Quit                                        │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -86,10 +103,12 @@
 │ RTL-SDR not detected:                                               │
 │   rtl_test              (test dongle)                               │
 │   lsusb                 (check USB devices)                         │
+│   sudo rmmod dvb_usb_rtl28xxu  (blacklist conflicting driver)      │
 │                                                                     │
-│ Reload Sway config:     Super + Shift + c                           │
-│ Reload Waybar:          killall waybar && waybar &                  │
+│ Reload Sway config:     Alt + Shift + c                             │
+│ Restart Waybar:         killall waybar && waybar &                  │
 │ View logs:              journalctl -xe                              │
+│ Check Sway errors:      sway --validate                             │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -97,22 +116,48 @@
 ├─────────────────────────────────────────────────────────────────────┤
 │ Sway config:            ~/.config/sway/config                       │
 │ Waybar config:          ~/.config/waybar/config                     │
+│ Foot terminal:          ~/.config/foot/foot.ini                     │
 │ Neovim config:          ~/.config/nvim/init.lua                     │
 │ Bash config:            ~/.bashrc                                   │
 │ Custom scripts:         ~/.local/bin/                               │
-│ SDR cheat sheet:        ~/Documents/sdr/sdr-cheatsheet.md           │
+│ Helper scripts:         sdr, adsb, ais, decode433, scan             │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────┐
-│ TIPS                                                                │
+│ INSTALLATION INFO                                                   │
 ├─────────────────────────────────────────────────────────────────────┤
-│ • Run rtl-calibrate to find your dongle's PPM offset               │
+│ Install time:           10-15 minutes                               │
+│ Storage used:           ~1.5GB                                      │
+│ Packages:               60 (all from repos, no building!)           │
+│ PPAs added:             osmocom/rtl-sdr, myriadrf/drivers           │
+│ Font:                   Iosevka Nerd Font (everywhere)              │
+│ Theme:                  Gruvbox Dark (everywhere)                   │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TIPS & TRICKS                                                       │
+├─────────────────────────────────────────────────────────────────────┤
+│ • All tools install from repos - no compiling needed!              │
 │ • Use gain 40-50 for most SDR applications                         │
 │ • Check satellite pass times at n2yo.com                           │
 │ • For better reception, use an external antenna                    │
 │ • Battery optimization: swayidle auto-dims after 3 minutes         │
+│ • Alt key for all WM shortcuts (not Super/Windows key)             │
+│ • Press Alt+d to see all installed apps in rofi                    │
+│ • Use 'cat' to see files with syntax highlighting (bat alias)      │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ GIT SETUP (Required for GitHub/GitLab)                             │
+├─────────────────────────────────────────────────────────────────────┤
+│ Generate SSH key:       ssh-keygen -t ed25519 -C "email@email.com" │
+│ Copy public key:        cat ~/.ssh/id_ed25519.pub                   │
+│ Add to GitHub:          github.com/settings/keys                    │
+│ Test connection:        ssh -T git@github.com                       │
+│ See full guide:         GIT_SSH_SETUP.md                            │
 └─────────────────────────────────────────────────────────────────────┘
 
 ╔══════════════════════════════════════════════════════════════════════╗
-║  Theme: Gruvbox Dark • WM: Sway • Terminal: Foot • Editor: Neovim  ║
+║  Font: Iosevka • Theme: Gruvbox • WM: Sway • Terminal: Foot        ║
+║         Everything from repos • No building • Fast setup            ║
 ╚══════════════════════════════════════════════════════════════════════╝

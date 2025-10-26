@@ -254,7 +254,7 @@ exec swayidle -w timeout 180 'swaymsg "output * dpms off"' resume 'swaymsg "outp
 # Enable screen rotation if needed (uncomment and adjust)
 # output * transform 90
 
-# Font size for readability
-font pango:Hack 10
+# Font - Iosevka Nerd Font for better readability and icon support
+font pango:IosevkaNerdFont 10
 
 include /etc/sway/config.d/*

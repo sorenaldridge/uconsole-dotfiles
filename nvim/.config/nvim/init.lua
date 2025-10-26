@@ -49,27 +49,17 @@ require("lazy").setup({
     config = function()
       require("gruvbox").setup({
         contrast = "hard",
-        transparent_mode = false,
       })
       vim.cmd([[colorscheme gruvbox]])
     end,
   },
 
-  -- Fuzzy finder
+  -- Fuzzy finder (essential)
   {
     'nvim-telescope/telescope.nvim',
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
       require('telescope').setup{}
-    end,
-  },
-
-  -- File tree
-  {
-    "nvim-tree/nvim-tree.lua",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
-    config = function()
-      require("nvim-tree").setup()
     end,
   },
 
@@ -81,78 +71,19 @@ require("lazy").setup({
       require('lualine').setup {
         options = {
           theme = 'gruvbox',
-          icons_enabled = true,
         }
       }
     end,
   },
 
-  -- Treesitter for syntax highlighting
+  -- Treesitter for syntax (essential)
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "c", "lua", "python", "bash", "json", "yaml" },
+        ensure_installed = { "c", "lua", "python", "bash" },
         highlight = { enable = true },
-        indent = { enable = true },
-      })
-    end,
-  },
-
-  -- LSP Support
-  {
-    'neovim/nvim-lspconfig',
-    dependencies = {
-      'williamboman/mason.nvim',
-      'williamboman/mason-lspconfig.nvim',
-    },
-    config = function()
-      require("mason").setup()
-      require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "pyright", "bashls" }
-      })
-      
-      -- Basic LSP setup
-      local lspconfig = require('lspconfig')
-      lspconfig.lua_ls.setup{}
-      lspconfig.pyright.setup{}
-      lspconfig.bashls.setup{}
-    end,
-  },
-
-  -- Autocompletion
-  {
-    'hrsh7th/nvim-cmp',
-    dependencies = {
-      'hrsh7th/cmp-nvim-lsp',
-      'hrsh7th/cmp-buffer',
-      'hrsh7th/cmp-path',
-      'L3MON4D3/LuaSnip',
-      'saadparwaiz1/cmp_luasnip',
-    },
-    config = function()
-      local cmp = require('cmp')
-      cmp.setup({
-        snippet = {
-          expand = function(args)
-            require('luasnip').lsp_expand(args.body)
-          end,
-        },
-        mapping = cmp.mapping.preset.insert({
-          ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-          ['<C-f>'] = cmp.mapping.scroll_docs(4),
-          ['<C-Space>'] = cmp.mapping.complete(),
-          ['<C-e>'] = cmp.mapping.abort(),
-          ['<CR>'] = cmp.mapping.confirm({ select = true }),
-        }),
-        sources = cmp.config.sources({
-          { name = 'nvim_lsp' },
-          { name = 'luasnip' },
-        }, {
-          { name = 'buffer' },
-          { name = 'path' },
-        })
       })
     end,
   },
@@ -180,27 +111,15 @@ require("lazy").setup({
       require('nvim-autopairs').setup()
     end,
   },
-
-  -- Which-key for key hints
-  {
-    "folke/which-key.nvim",
-    config = function()
-      require("which-key").setup()
-    end,
-  },
 })
 
 -- Key mappings
 local keymap = vim.keymap.set
 
--- File explorer
-keymap('n', '<leader>e', ':NvimTreeToggle<CR>', { desc = 'Toggle file explorer' })
-
 -- Telescope
 keymap('n', '<leader>ff', ':Telescope find_files<CR>', { desc = 'Find files' })
 keymap('n', '<leader>fg', ':Telescope live_grep<CR>', { desc = 'Live grep' })
 keymap('n', '<leader>fb', ':Telescope buffers<CR>', { desc = 'Find buffers' })
-keymap('n', '<leader>fh', ':Telescope help_tags<CR>', { desc = 'Help tags' })
 
 -- Window navigation
 keymap('n', '<C-h>', '<C-w>h', { desc = 'Move to left window' })
@@ -220,17 +139,6 @@ keymap('n', '<leader>Q', ':qa!<CR>', { desc = 'Quit all without saving' })
 
 -- Clear search highlight
 keymap('n', '<Esc>', ':noh<CR>', { silent = true })
-
--- LSP keymaps (set on attach)
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(args)
-    local opts = { buffer = args.buf }
-    keymap('n', 'gd', vim.lsp.buf.definition, opts)
-    keymap('n', 'K', vim.lsp.buf.hover, opts)
-    keymap('n', '<leader>rn', vim.lsp.buf.rename, opts)
-    keymap('n', '<leader>ca', vim.lsp.buf.code_action, opts)
-  end,
-})
 
 -- Auto commands
 -- Highlight on yank

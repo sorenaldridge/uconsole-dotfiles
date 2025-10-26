@@ -2,10 +2,13 @@
 neovim
 tmux
 htop
-btop
-neofetch
-stow
+git
+curl
+wget
 fzf
+stow
+tree
+ncdu
 
 # Sway and Wayland essentials
 sway
@@ -18,73 +21,40 @@ mako-notifier
 wl-clipboard
 grim
 slurp
-wf-recorder
 brightnessctl
-playerctl
 pavucontrol
 
-# Fonts
+# Font (Font Awesome for icons, will install Iosevka separately)
 fonts-font-awesome
-fonts-noto
-fonts-noto-color-emoji
-fonts-hack
-fonts-liberation
 
-# RTL-SDR Dependencies
+# RTL-SDR and Radio (from repos only - no building!)
 librtlsdr-dev
 libusb-1.0-0-dev
-libfftw3-dev
-libvolk2-dev
-libsoapysdr-dev
 rtl-sdr
-gr-osmosdr
-
-# Additional SDR/Radio tools (if available)
+dump1090-fa
 gqrx-sdr
 multimon-ng
+kalibrate-rtl
 sox
-libsndfile1-dev
 
-# Development tools
+# Development essentials
 gcc
 g++
 make
 cmake
-ninja-build
 pkg-config
-git
 python3
 python3-pip
-python3-dev
+python3-numpy
+python3-scipy
 
-# Network tools
-nmap
-tcpdump
-wireshark
-net-tools
-
-# File management
-ranger
-thunar
-fzf
-tree
+# Better CLI tools (available in repos)
+bat
+ripgrep
+fd-find
 exa
 
-# System utilities
-acpi
-lm-sensors
-alsa-utils
-pulseaudio
-bluez
-bluez-tools
-
-# Terminal enhancements
-zsh
-fish
-ncdu
-duf
-
-# Archive tools
+# Basic utilities
 unzip
 zip
-p7zip-full
+jq
