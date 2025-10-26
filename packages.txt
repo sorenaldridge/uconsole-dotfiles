@@ -24,31 +24,23 @@ slurp
 brightnessctl
 pavucontrol
 
-# Font (Font Awesome for icons, will install Iosevka separately)
+# Font
 fonts-font-awesome
 
-# RTL-SDR and Radio (from repos only - no building!)
+# RTL-SDR Core Only (minimal, no bloat)
 librtlsdr-dev
 libusb-1.0-0-dev
 rtl-sdr
 dump1090-fa
-gqrx-sdr
-multimon-ng
-kalibrate-rtl
-sox
 
-# Development essentials
+# Development (only if needed for building tools)
 gcc
 g++
 make
-cmake
-pkg-config
 python3
 python3-pip
-python3-numpy
-python3-scipy
 
-# Better CLI tools (available in repos)
+# Better CLI tools
 bat
 ripgrep
 fd-find

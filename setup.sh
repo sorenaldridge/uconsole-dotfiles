@@ -206,25 +206,86 @@ done
 
 # Step 8: Post-install configuration
 log_step "[8/8] Running post-install configuration..."
+
+# Set up Sway environment FIRST
+log_info "Setting up Sway environment variables..."
+mkdir -p "$HOME/.config/sway"
+
+cat > "$HOME/.config/sway/env" << 'ENVEOF'
+# Sway environment variables
+
+# Set XDG runtime directory if not set
+if [ -z "$XDG_RUNTIME_DIR" ]; then
+    export XDG_RUNTIME_DIR=/run/user/$(id -u)
+fi
+
+# Set WLR runtime directory
+export WLR_RUNTIME_DIR="$XDG_RUNTIME_DIR"
+
+# For better compatibility
+export WLR_RENDERER=gles2
+export WLR_NO_HARDWARE_CURSORS=1
+
+# Enable Wayland for apps
+export MOZ_ENABLE_WAYLAND=1
+export QT_QPA_PLATFORM=wayland
+export SDL_VIDEODRIVER=wayland
+export _JAVA_AWT_WM_NONREPARENTING=1
+ENVEOF
+
+# Add to bashrc
+if ! grep -q "sway/env" "$HOME/.bashrc"; then
+    echo "" >> "$HOME/.bashrc"
+    echo "# Source Sway environment" >> "$HOME/.bashrc"
+    echo '[ -f ~/.config/sway/env ] && source ~/.config/sway/env' >> "$HOME/.bashrc"
+fi
+
+# Create launcher
+mkdir -p "$HOME/.local/bin"
+cat > "$HOME/.local/bin/start-sway" << 'STARTEOF'
+#!/bin/bash
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export WLR_RUNTIME_DIR="$XDG_RUNTIME_DIR"
+export WLR_RENDERER=gles2
+export WLR_NO_HARDWARE_CURSORS=1
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 0700 "$XDG_RUNTIME_DIR"
+exec sway
+STARTEOF
+chmod +x "$HOME/.local/bin/start-sway"
+
+# Add user to groups
+log_info "Adding user to video, input, render groups..."
+sudo usermod -aG video,input,render "$USER" 2>/dev/null || log_warn "Could not add to groups"
+
 bash "$SCRIPT_DIR/post-install.sh"
 
 # Final message
 echo ""
 log_step "Setup Complete! 🎉"
 echo ""
-log_info "Next steps:"
-echo "  1. Logout and select 'Sway' at login screen"
-echo "  2. Or run 'sway' from TTY"
-echo "  3. Press Super+Return for terminal"
-echo "  4. Press Super+d for app launcher"
+log_info "IMPORTANT: Log out and log back in for group permissions!"
 echo ""
-log_info "Key bindings:"
-echo "  Super+Return     - Terminal (foot)"
-echo "  Super+d          - App launcher (rofi)"
-echo "  Super+Shift+q    - Close window"
-echo "  Super+[1-9]      - Switch workspace"
-echo "  Super+Shift+c    - Reload Sway config"
-echo "  Super+Shift+e    - Exit Sway"
+log_info "To start Sway:"
+echo "  start-sway       - Recommended (sets environment)"
+echo "  sway             - Also works (environment auto-set)"
+echo ""
+log_warn "DO NOT run 'sudo sway' - it will fail!"
+echo ""
+log_info "Key bindings (Alt key, not Super):"
+echo "  Alt+Return       - Terminal (foot)"
+echo "  Alt+d            - App launcher (rofi)"
+echo "  Alt+Shift+q      - Close window"
+echo "  Alt+[1-9]        - Switch workspace"
+echo "  Alt+Shift+c      - Reload Sway config"
+echo ""
+log_info "SDR Commands:"
+echo "  sdr              - Launch SDR"
+echo "  adsb             - Track aircraft (dump1090)"
+echo "  ais              - Track ships"
+echo "  decode433        - 433MHz decoder"
+echo ""
+log_info "Check QUICKREF.txt for full reference!"
 echo ""
 log_info "SDR Tools installed:"
 echo "  - SDR++          (run: sdrpp)"
